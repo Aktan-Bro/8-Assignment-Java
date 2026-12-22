@@ -2,35 +2,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
-
 public class Task9 {
     static class Employee {
-        String name;
-        double salary;
-
-        Employee(String name, double salary) {
-            this.name = name;
-            this.salary = salary;
+        String imya;
+        double zarplata;
+        Employee(String imya, double zarplata) {
+            this.imya = imya;
+            this.zarplata = zarplata;
         }
     }
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in).useLocale(Locale.US);
-        int n = sc.nextInt();
-        List<Employee> employees = new ArrayList<>();
-
-        double sum = 0;
-        for (int i = 0; i < n; i++) {
-            String name = sc.next();
-            double salary = sc.nextDouble();
-            employees.add(new Employee(name, salary));
-            sum += salary;
+        Scanner vvod = new Scanner(System.in).useLocale(Locale.US);
+        int kolvo = vvod.nextInt();
+        List<Employee> shtat = new ArrayList<>();
+        double summa = 0;
+        for (int i = 0; i < kolvo; i++) {
+            String imya = vvod.next();
+            double zarplata = vvod.nextDouble();
+            shtat.add(new Employee(imya, zarplata));
+            summa += zarplata;
         }
-
-        double avg = n > 0 ? sum / n : 0;
-        for (Employee e : employees) {
-            if (e.salary > avg) {
-                System.out.println(e.name);
+        double srednyaya = kolvo > 0 ? summa / kolvo : 0;
+        for (Employee rab : shtat) {
+            if (rab.zarplata > srednyaya) {
+                System.out.println(rab.imya);
             }
         }
     }

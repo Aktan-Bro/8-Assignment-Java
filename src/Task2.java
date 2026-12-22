@@ -3,23 +3,23 @@ import java.util.Scanner;
 
 public class Task2 {
     static class Point {
-        double x, y;
+        double iks, igrek;
 
-        Point(double x, double y) {
-            this.x = x;
-            this.y = y;
+        Point(double iks, double igrek) {
+            this.iks = iks;
+            this.igrek = igrek;
         }
 
-        double distance(Point p) {
-            return Math.hypot(this.x - p.x, this.y - p.y);
+        double distance(Point drugaya) {
+            return Math.hypot(this.iks - drugaya.iks, this.igrek - drugaya.igrek);
         }
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in).useLocale(Locale.US);
-        Point p1 = new Point(sc.nextDouble(), sc.nextDouble());
-        Point p2 = new Point(sc.nextDouble(), sc.nextDouble());
+        Scanner vvod = new Scanner(System.in).useLocale(Locale.US);
+        Point tochka1 = new Point(vvod.nextDouble(), vvod.nextDouble());
+        Point tochka2 = new Point(vvod.nextDouble(), vvod.nextDouble());
 
-        System.out.printf(Locale.US, "%.2f%n", p1.distance(p2));
+        System.out.printf(Locale.US, "%.2f%n", tochka1.distance(tochka2));
     }
 }

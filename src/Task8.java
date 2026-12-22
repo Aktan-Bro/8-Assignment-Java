@@ -1,49 +1,42 @@
 import java.util.Scanner;
-
 public class Task8 {
     static class Fraction {
-        int numerator;
-        int denominator;
-
-        Fraction(int numerator, int denominator) {
-            if (denominator == 0) {
+        int chislitel;
+        int znamenatel;
+        Fraction(int chislitel, int znamenatel) {
+            if (znamenatel == 0) {
                 throw new IllegalArgumentException("Denominator cannot be zero.");
             }
-            if (denominator < 0) {
-                numerator = -numerator;
-                denominator = -denominator;
+            if (znamenatel < 0) {
+                chislitel = -chislitel;
+                znamenatel = -znamenatel;
             }
-            int g = gcd(Math.abs(numerator), Math.abs(denominator));
-            this.numerator = numerator / g;
-            this.denominator = denominator / g;
+            int nod = gcd(Math.abs(chislitel), Math.abs(znamenatel));
+            this.chislitel = chislitel / nod;
+            this.znamenatel = znamenatel / nod;
         }
-
-        Fraction add(Fraction other) {
-            int num = this.numerator * other.denominator + other.numerator * this.denominator;
-            int den = this.denominator * other.denominator;
-            return new Fraction(num, den);
+        Fraction add(Fraction drugaya) {
+            int verh = this.chislitel * drugaya.znamenatel + drugaya.chislitel * this.znamenatel;
+            int niz = this.znamenatel * drugaya.znamenatel;
+            return new Fraction(verh, niz);
         }
-
         private static int gcd(int a, int b) {
             while (b != 0) {
-                int t = a % b;
+                int ost = a % b;
                 a = b;
-                b = t;
+                b = ost;
             }
             return a == 0 ? 1 : a;
         }
-
         @Override
         public String toString() {
-            return numerator + "/" + denominator;
+            return chislitel + "/" + znamenatel;
         }
     }
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Fraction f1 = new Fraction(sc.nextInt(), sc.nextInt());
-        Fraction f2 = new Fraction(sc.nextInt(), sc.nextInt());
-
-        System.out.println(f1.add(f2));
+        Scanner vvod = new Scanner(System.in);
+        Fraction drob1 = new Fraction(vvod.nextInt(), vvod.nextInt());
+        Fraction drob2 = new Fraction(vvod.nextInt(), vvod.nextInt());
+        System.out.println(drob1.add(drob2));
     }
 }

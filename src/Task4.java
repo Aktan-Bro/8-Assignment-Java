@@ -1,45 +1,37 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
 public class Task4 {
     static class Temperature {
-        String city;
-        int value;
-
-        Temperature(String city, int value) {
-            this.city = city;
-            this.value = value;
+        String gorod;
+        int gradus;
+        Temperature(String gorod, int gradus) {
+            this.gorod = gorod;
+            this.gradus = gradus;
         }
-
         int getTemperature() {
-            return value;
+            return gradus;
         }
-
         public String toString() {
-            return city + " " + value;
+            return gorod + " " + gradus;
         }
     }
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        List<Temperature> records = new ArrayList<>();
-
-        for (int i = 0; i < n; i++) {
-            records.add(new Temperature(sc.next(), sc.nextInt()));
+        Scanner vvod = new Scanner(System.in);
+        int kolvo = vvod.nextInt();
+        List<Temperature> zapisi = new ArrayList<>();
+        for (int i = 0; i < kolvo; i++) {
+            zapisi.add(new Temperature(vvod.next(), vvod.nextInt()));
         }
-
-        int maxTemp = Integer.MIN_VALUE;
-        for (Temperature t : records) {
-            if (t.getTemperature() > maxTemp) {
-                maxTemp = t.getTemperature();
+        int maksGradus = Integer.MIN_VALUE;
+        for (Temperature temp : zapisi) {
+            if (temp.getTemperature() > maksGradus) {
+                maksGradus = temp.getTemperature();
             }
         }
-
-        for (Temperature t : records) {
-            if (t.getTemperature() == maxTemp) {
-                System.out.println(t);
+        for (Temperature temp : zapisi) {
+            if (temp.getTemperature() == maksGradus) {
+                System.out.println(temp);
             }
         }
     }

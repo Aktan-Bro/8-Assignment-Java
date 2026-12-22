@@ -2,47 +2,40 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
-
 public class Task7 {
     static class Student {
-        String name;
-        int mathScore;
-        int physicsScore;
-        int chemistryScore;
-
-        Student(String name, int mathScore, int physicsScore, int chemistryScore) {
-            this.name = name;
-            this.mathScore = mathScore;
-            this.physicsScore = physicsScore;
-            this.chemistryScore = chemistryScore;
+        String imya;
+        int matan;
+        int fizra;
+        int himiya;
+        Student(String imya, int matan, int fizra, int himiya) {
+            this.imya = imya;
+            this.matan = matan;
+            this.fizra = fizra;
+            this.himiya = himiya;
         }
-
         double average() {
-            return (mathScore + physicsScore + chemistryScore) / 3.0;
+            return (matan + fizra + himiya) / 3.0;
         }
-
         boolean hasPassed() {
-            return mathScore >= 50 && physicsScore >= 50 && chemistryScore >= 50;
+            return matan >= 50 && fizra >= 50 && himiya >= 50;
         }
     }
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in).useLocale(Locale.US);
-        int n = sc.nextInt();
-        List<Student> students = new ArrayList<>();
-
-        for (int i = 0; i < n; i++) {
-            students.add(new Student(
-                sc.next(),
-                sc.nextInt(),
-                sc.nextInt(),
-                sc.nextInt()
+        Scanner vvod = new Scanner(System.in).useLocale(Locale.US);
+        int kolvo = vvod.nextInt();
+        List<Student> spisok = new ArrayList<>();
+        for (int i = 0; i < kolvo; i++) {
+            spisok.add(new Student(
+                vvod.next(),
+                vvod.nextInt(),
+                vvod.nextInt(),
+                vvod.nextInt()
             ));
         }
-
-        for (Student s : students) {
-            if (s.hasPassed()) {
-                System.out.printf(Locale.US, "%s %.1f%n", s.name, s.average());
+        for (Student chel : spisok) {
+            if (chel.hasPassed()) {
+                System.out.printf(Locale.US, "%s %.1f%n", chel.imya, chel.average());
             }
         }
     }

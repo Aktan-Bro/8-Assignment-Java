@@ -4,30 +4,30 @@ import java.util.List;
 import java.util.Scanner;
 public class Task10 {
     static class Book {
-        String title;
-        String author;
-        int year;
-        Book(String title, String author, int year) {
-            this.title = title;
-            this.author = author;
-            this.year = year;
+        String nazvanie;
+        String avtor;
+        int god;
+        Book(String nazvanie, String avtor, int god) {
+            this.nazvanie = nazvanie;
+            this.avtor = avtor;
+            this.god = god;
         }
     }
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = Integer.parseInt(sc.nextLine().trim());
-        List<Book> books = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
-            String line = sc.nextLine().trim();
-            String[] parts = line.split("\\s+");
-            int year = Integer.parseInt(parts[parts.length - 1]);
-            String author = parts[parts.length - 2];
-            String title = String.join(" ", Arrays.copyOfRange(parts, 0, parts.length - 2));
-            books.add(new Book(title, author, year));
+        Scanner vvod = new Scanner(System.in);
+        int kolvo = Integer.parseInt(vvod.nextLine().trim());
+        List<Book> polka = new ArrayList<>();
+        for (int i = 0; i < kolvo; i++) {
+            String stroka = vvod.nextLine().trim();
+            String[] kuski = stroka.split("\\s+");
+            int god = Integer.parseInt(kuski[kuski.length - 1]);
+            String avtor = kuski[kuski.length - 2];
+            String nazvanie = String.join(" ", Arrays.copyOfRange(kuski, 0, kuski.length - 2));
+            polka.add(new Book(nazvanie, avtor, god));
         }
-        for (Book b : books) {
-            if (b.year > 2000) {
-                System.out.println(b.title + " " + b.author + " " + b.year);
+        for (Book kniga : polka) {
+            if (kniga.god > 2000) {
+                System.out.println(kniga.nazvanie + " " + kniga.avtor + " " + kniga.god);
             }
         }
     }
